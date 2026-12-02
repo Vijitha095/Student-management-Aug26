@@ -1,0 +1,92 @@
+### API CLL FOR REGISTER - RECRUITER
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "anu",
+    "email": "anu@gmail.com",
+    "password": "arun12345",
+    "phone": "9876543210",
+    "role": "Recruiter"
+}
+
+
+###  API CALL FOR LOGIN - RECRUITER
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+    "username": "anu",
+    "password": "arun12345"
+}
+###
+@token:0ab1dad6cdb4ae7e508e92a573670bc2af24a736
+
+### API CALL FOR LOGIN - APPLICANT
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+    "username": "thabshi",
+    "password": "thabshi12345"
+}
+
+### API CALL FOR VIEW PROFILE
+GET http://127.0.0.1:8000/api/profile/
+Authorization: Token 4075082877fd4a2976101b820d99067b0afca9d7
+
+### API CALL FOR UPDATE PROFILE
+PUT http://127.0.0.1:8000/api/profile/
+Content-Type: application/json
+Authorization: Token 5661bf961643e60b750b86f568c03856246e814d
+
+{
+    "phone": "9876543210"
+}
+
+### API CALL FOR CREATE JOB - Recruiter Only
+POST http://127.0.0.1:8000/api/jobs/
+Content-Type: application/json
+Authorization:Token 5661bf961643e60b750b86f568c03856246e814d
+
+{
+    "title": "Python Developer",
+    "description": "Django work",
+    "location": "Kochi",
+    "salary": 50000,
+    "experience": "1 year",
+    "jobtype": "Full-time",
+    "deadline": "2026-12-31",
+    "companyname": "infos"
+}
+
+E
+
+### API CALL FOR UPDATE JOB - Recruiter Only
+PUT http://127.0.0.1:8000/api/jobs/1/
+Content-Type: application/json
+Authorization: Token 4075082877fd4a2976101b820d99067b0afca9d7
+
+{
+    "title": "Python Developer",
+    "description": "Django + REST API work",
+    "location": "Kochi",
+    "salary": 60000,
+    "experience": "1 year",
+    "jobtype": "Full-time",
+    "deadline": "2026-12-31",
+    "companyname": "infos"
+}
+
+### API CALL FOR DELETE JOB - Recruiter Only
+DELETE http://127.0.0.1:8000/api/jobs/1/
+Authorization: Token 4075082877fd4a2976101b820d99067b0afca9d7
+
+
+### API CALL FOR GET MY APPLICATIONS - APPLICANT
+GET http://127.0.0.1:8000/api/applications/
+Authorization: Token 4075082877fd4a2976101b820d99067b0afca9d7
+
+### GET APPLICATIONS - RECRUITER
+GET http://127.0.0.1:8000/api/applications/
+Authorization: Token 4075082877fd4a2976101b820d99067b0afca9d7
